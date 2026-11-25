@@ -1,0 +1,14 @@
+[project]
+name = "cookies-audit"
+version = "0.1.0"
+description = "Cookie consent banner audit of Czech websites – seminar paper, VŠE"
+readme = "README.md"
+authors = [
+    { name = "matejzemanek", email = "mzemik@centrum.cz" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "pandas>=3.1.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]

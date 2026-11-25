@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# raw research data and downloaded lists - private / too large
+data/
+
+# literature - copyrighted PDFs
+literature/
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE (PyCharm / VS Code)
+.idea/
+.vscode/
+
+# environment variables / secrets
+.env
+.env.*
