@@ -7,10 +7,10 @@ Usage:
     uv run 04_audit.py S11 R02    # only the given SiteIDs (pilot, repeat, reserve)
 
 For every site a fresh, empty browser context is opened:
-  before        page is loaded and recorded for 15 s -> screenshot + cookies
+  before        page is loaded and recorded for 30 s -> screenshot + cookies
   after_reject  you reject cookies (shortest path) and press Enter in the terminal;
                 recording continues 5 s more -> screenshot + cookies
-  after_reload  page is reloaded and recorded for 15 s -> screenshot + cookies
+  after_reload  page is reloaded and recorded for 30 s -> screenshot + cookies
 
 Outputs (data/collection/):
   requests.csv   every network request, labelled with its phase
@@ -40,9 +40,9 @@ from playwright.sync_api import sync_playwright
 SAMPLE = Path("data/processed/sample.csv")
 OUT = Path("data/collection")
 
-WAIT_BEFORE = 15        # seconds recorded after the first page load
+WAIT_BEFORE = 30        # seconds recorded after the first page load
 WAIT_AFTER_REJECT = 5   # seconds recorded after you press Enter
-WAIT_AFTER_RELOAD = 15  # seconds recorded after the reload
+WAIT_AFTER_RELOAD = 30  # seconds recorded after the reload (as in Rasaii et al., 2025)
 VIEWPORT = {"width": 1366, "height": 768}
 SCALE = 2               # screenshots in double resolution (for contrast measurement)
 LOCALE = "cs-CZ"
