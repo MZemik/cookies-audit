@@ -10,7 +10,7 @@ For every site a fresh, empty browser context is opened:
   before        page is loaded and recorded for 30 s -> screenshot + cookies
   after_reject  you reject cookies (shortest path) and press Enter in the terminal;
                 recording continues 5 s more -> screenshot + cookies
-  after_reload  page is reloaded and recorded for 30 s -> screenshot + cookies
+  after_reload  start URL is loaded again and recorded for 30 s -> screenshot + cookies
 
 Outputs (data/collection/):
   requests.csv   every network request, labelled with its phase
@@ -156,9 +156,11 @@ def audit_site(browser, site, w):
                        "   Then press Enter here... ")
         snapshot("after_reject", WAIT_AFTER_REJECT)
 
-        # Phase 3: reload - is the refusal respected?
+        # Phase 3: load the start URL again (cookies kept) - is the refusal respected?
+        # goto instead of reload: if the banner navigated to another page
+        # (e.g. a consent-settings page), we still measure the homepage.
         phase["name"] = "after_reload"
-        page.reload(wait_until="domcontentloaded", timeout=60_000)
+        page.goto(url, wait_until="domcontentloaded", timeout=60_000)
         snapshot("after_reload", WAIT_AFTER_RELOAD)
         ok = True
     except Exception as e:
