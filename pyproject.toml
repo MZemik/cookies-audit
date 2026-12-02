@@ -12,4 +12,5 @@ dependencies = [
     "playwright>=1.65.2",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
+    "tldextract>=5.4.0",
 ]
